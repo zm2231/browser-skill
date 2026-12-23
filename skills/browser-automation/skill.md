@@ -17,7 +17,7 @@ Needs version 0.9 or later: check once with `z-agent-browser --version`. An olde
 
 ```bash
 unset AGENT_BROWSER_STATE AGENT_BROWSER_PERSIST AGENT_BROWSER_HEADED   # settings that would load logins or open a window
-export AGENT_BROWSER_SESSION=checkout-test     # your own browser; other agents use this command too
+export AGENT_BROWSER_SESSION=checkout-7f3a   # make up your own name and ending: it is your private browser
 z-agent-browser open localhost:3000
 z-agent-browser snapshot -i                    # - button "Save" [ref=e5]
 z-agent-browser fill @e3 "Ann"
@@ -29,7 +29,7 @@ z-agent-browser screenshot /tmp/saved.png
 z-agent-browser close                          # always, when done
 ```
 
-- Name your session. Without a name you share `default` with every other agent.
+- Never copy the session name above or use a plain one. A name that is already open gives you that browser, with its logins, tabs and settings, and may be in use by another agent. `z-agent-browser session list` shows the open ones.
 - Shell state does not last between tool calls, so repeat the first two lines in each one.
 - Refs such as `@e5` or `@f1e5` work until the next snapshot, `open` or page change. Then take a new snapshot. Refs inside an iframe work the same way. CSS selectors work everywhere too, but only see the page itself, not its iframes.
 - `open` and actions wait for the page to load and settle, but a page can update later, for example after a slow request. Before you call something broken, wait for the result: `wait --text "Saved"`, or `--fn`, `--url`, a selector. It gives up after 30 s; `--timeout <ms>` makes that shorter.
