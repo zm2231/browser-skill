@@ -28,9 +28,9 @@ z-agent-browser close                          # always, when done
 
 - Name your session. Without a name you share `default` with every other agent.
 - Shell state does not last between tool calls, so set the session in each one, or pass `--session <name>`.
-- Refs such as `@e5` or `@f1e5` work until the next snapshot, `open` or page change. Then take a new snapshot. CSS selectors work everywhere too.
-- `open` and actions wait for the page to load and settle, but a page can update later, for example after a slow request. Before you call something broken, wait for the result: `wait --text "Saved"`, or `--fn`, `--url`, a selector. It gives up after 30 s; change that with `--timeout <ms>`.
-- `errors`, `console` and `network requests` keep everything since the session began, across pages. Add `--clear` before the step you want to check.
+- Refs such as `@e5` or `@f1e5` work until the next snapshot, `open` or page change. Then take a new snapshot. Refs inside an iframe work the same way. CSS selectors work everywhere too, but only see the page itself, not its iframes.
+- `open` and actions wait for the page to load and settle, but a page can update later, for example after a slow request. Before you call something broken, wait for the result: `wait --text "Saved"`, or `--fn`, `--url`, a selector. It gives up after 30 s; `--timeout <ms>` makes that shorter.
+- `errors`, `console` and `network requests` keep everything since the session began, across pages. `errors --clear` prints what is there and then empties it: run it before the step you want to check.
 - A failed command exits with 1 and says what to do. Chain with `&&` so a script stops there.
 
 ## Pick the cheapest read
@@ -56,9 +56,9 @@ z-agent-browser open https://app.test --headers '{"Authorization":"Bearer …"}'
 # Signed in with a cookie
 z-agent-browser cookies set session abc123 --url http://localhost:3000
 
-# Keep a login between runs
+# Keep a login between runs, or use it in another session. Loading starts the session over, so open the page after it
 z-agent-browser state save auth.json
-z-agent-browser state load auth.json
+z-agent-browser state load auth.json && z-agent-browser open localhost:3000
 
 # Fake or block a request
 z-agent-browser network route "**/api/items" --body '[]'
@@ -74,8 +74,8 @@ z-agent-browser eval "fetch('/api/items').then(r => r.text())"
 z-agent-browser start --stealth && z-agent-browser open https://example.com
 ```
 
-A click that opens a new tab says so. Switch with `tab 1`.
+A click that opens a new tab says so, but you stay on the old one until you switch. Tabs count from 0, so `tab 1` is the second.
 
-Do not log in to the user's accounts here, and do not use `--headed` unless the user asked to watch: it opens a window on their screen.
+Test accounts are fine here; the user's own accounts are not. And do not use `--headed` unless the user asked to watch: it opens a window on their screen.
 
 Everything else: `z-agent-browser --help`, or `z-agent-browser <command> --help`.
