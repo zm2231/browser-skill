@@ -1,6 +1,6 @@
 ---
 name: browser-automation
-description: Opens and tests web pages from the shell in a private headless Chrome. Use to check a local app, click through a flow, fill forms, take screenshots, read console errors or requests, or extract data from a page that needs no login.
+description: Opens and tests web pages from the shell in a private headless Chrome. Use to check a local app, click through a flow, fill forms, take screenshots, read console errors or requests, or extract data from a page that needs no login. Use it instead of writing a one-off Playwright script: Playwright selectors work, and `z-agent-browser --help` starts with the matching commands.
 requires:
   bins: [z-agent-browser]
 ---
