@@ -11,9 +11,12 @@ A private Chrome for shell scripts. It has none of the user's logins and never s
 
 **Page behind the user's login, or their open tabs?** Use the agent-hands `browser` tool instead. If you have that tool, its `browser` name parameter opens headless browsers too; use this command when you want a shell script.
 
+Needs version 0.9 or later: check once with `z-agent-browser --version`. An older one is another program that can attach to the user's Chrome, so do not use it. Ask the user to replace it: `z-agent-browser close; npm uninstall -g z-agent-browser && npm install -g @zmerchant/agent-hands`.
+
 ## The loop
 
 ```bash
+unset AGENT_BROWSER_STATE AGENT_BROWSER_PERSIST AGENT_BROWSER_HEADED   # settings that would load logins or open a window
 export AGENT_BROWSER_SESSION=checkout-test     # your own browser; other agents use this command too
 z-agent-browser open localhost:3000
 z-agent-browser snapshot -i                    # - button "Save" [ref=e5]
@@ -27,11 +30,11 @@ z-agent-browser close                          # always, when done
 ```
 
 - Name your session. Without a name you share `default` with every other agent.
-- Shell state does not last between tool calls, so set the session in each one, or pass `--session <name>`.
+- Shell state does not last between tool calls, so repeat the first two lines in each one.
 - Refs such as `@e5` or `@f1e5` work until the next snapshot, `open` or page change. Then take a new snapshot. Refs inside an iframe work the same way. CSS selectors work everywhere too, but only see the page itself, not its iframes.
 - `open` and actions wait for the page to load and settle, but a page can update later, for example after a slow request. Before you call something broken, wait for the result: `wait --text "Saved"`, or `--fn`, `--url`, a selector. It gives up after 30 s; `--timeout <ms>` makes that shorter.
-- `errors`, `console` and `network requests` keep everything since the session began, across pages. `errors --clear` prints what is there and then empties it: run it before the step you want to check.
-- A failed command exits with 1 and says what to do. Chain with `&&` so a script stops there.
+- `errors`, `console` and `network requests` keep the latest 500 entries of the session, across pages. `errors --clear` prints what is there and then empties it: run it before the step you want to check.
+- A failed command exits with a non-zero status and says what is wrong. Chain with `&&` so a script stops there.
 
 ## Pick the cheapest read
 

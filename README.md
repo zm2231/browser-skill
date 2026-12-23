@@ -4,6 +4,14 @@ Teaches Claude Code and other agents to test web pages with `z-agent-browser`: a
 
 ## Install
 
+If you have the older `z-agent-browser` package, remove it first. Both install the same command, so the new one cannot install over it. Saved sessions in `~/.z-agent-browser/sessions/` keep working.
+
+```bash
+z-agent-browser close; npm uninstall -g z-agent-browser
+```
+
+Then:
+
 ```bash
 npm install -g @zmerchant/agent-hands
 ```
@@ -14,8 +22,6 @@ npm install -g @zmerchant/agent-hands
 ```
 
 You need Node.js 22 or later and Google Chrome.
-
-If you have the older `z-agent-browser` package, remove it first, since both install the same command: `z-agent-browser close; npm uninstall -g z-agent-browser`. Saved sessions in `~/.z-agent-browser/sessions/` keep working.
 
 ## What is in it
 
