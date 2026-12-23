@@ -6,20 +6,20 @@
   },
   "metadata": {
     "description": "Web browser automation for AI agents",
-    "version": "1.0.0"
+    "version": "2.0.0"
   },
   "plugins": [
     {
       "name": "browser-skill",
       "source": "./",
-      "description": "Web browser automation for Claude Code and AI agents. Headless or headed mode, persistent auth, stealth mode, video recording.",
-      "version": "1.0.0",
+      "description": "Opens and tests web pages from the shell in a private headless Chrome.",
+      "version": "2.0.0",
       "author": {
         "name": "zm2231"
       },
       "homepage": "https://github.com/zm2231/browser-skill",
       "category": "automation",
-      "tags": ["browser", "automation", "playwright", "scraping", "testing", "stealth"]
+      "tags": ["browser", "automation", "playwright", "scraping", "testing", "headless"]
     }
   ]
 }
