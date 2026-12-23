@@ -11,7 +11,7 @@ A private Chrome for shell scripts. It has none of the user's logins and never s
 
 **Page behind the user's login, or their open tabs?** Use the agent-hands `browser` tool instead. If you have that tool, its `browser` name parameter opens headless browsers too; use this command when you want a shell script.
 
-Needs version 0.9 or later: check once with `z-agent-browser --version`. An older one is another program that can attach to the user's Chrome, so do not use it. Ask the user to replace it: `z-agent-browser close; npm uninstall -g z-agent-browser && npm install -g @zmerchant/agent-hands`.
+Needs version 0.9 or later: check once with `z-agent-browser --version`. If the command is missing, install it with `npm install -g @zmerchant/agent-hands`; it needs Node.js 22 or later and Google Chrome. An older one is another program that can attach to the user's Chrome, so do not use it. Ask the user to replace it: `z-agent-browser close; npm uninstall -g z-agent-browser && npm install -g @zmerchant/agent-hands`.
 
 ## The loop
 
